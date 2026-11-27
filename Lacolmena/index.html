@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Malvinas | Historias de resiliencia</title>
+
+    <style>
+
+        /* ESTILOS GENERALES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #bfd4e5;
+            color: #334f93;
+            line-height: 1.7;
+            margin: 0 auto;
+        }
+
+        [id] {
+            scroll-margin-top: 95px;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+
+        header h3 {
+            color: white;
+            letter-spacing: 3px;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        nav {
+            background-color: #334f93;
+            padding: 16px 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #bfd4e5;
+        }
+
+        /* PORTADA PRINCIPAL */
+
+        .portada {
+            min-height: 650px;
+            padding: 125px 30px 30px;
+
+            background:
+                linear-gradient(
+                    rgba(51, 79, 147, 0.55),
+                    rgba(51, 79, 147, 0.65)
+                ),
+                url("./malvinasCR.jpeg") center/cover no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .portada h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .portada p {
+            font-size: 19px;
+            max-width: 650px;
+        }
+
+        /* SECCIONES GENERALES */
+
+        section {
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #334f93;
+        }
+
+        section p {
+            max-width: 850px;
+            margin: 0 auto 16px auto;
+            font-size: 17px;
+        }
+
+        /* TARJETAS DE RESILIENCIA */
+
+        .contenedor-tarjetas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .tarjeta {
+            background-color: white;
+            width: 280px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(51, 79, 147, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+        }
+
+        .tarjeta h3 {
+            color: #6289b3;
+            margin-bottom: 15px;
+        }
+
+        /* SECCIÓN DE ENTREVISTAS */
+
+        .entrevistas {
+            margin-top: 65px;
+        }
+
+        .entrevistas h2 {
+            color: #334f93;
+            margin-bottom: 15px;
+        }
+
+        .descripcion-entrevistas {
+            margin-bottom: 35px;
+        }
+
+        .tarjeta-entrevista {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 4px 12px rgba(51, 79, 147, 0.15);
+            text-align: left;
+        }
+
+        .tarjeta-entrevista h3 {
+            color: #334f93;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .biografia {
+            margin-bottom: 20px;
+        }
+
+        .frase-entrevista {
+            background-color: #bfd4e5;
+            color: #334f93;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #6289b3;
+            font-style: italic;
+        }
+
+        /* REPRODUCTORES DE VIDEO */
+
+        .multimedia {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+       
+       .multimedia iframe {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: 394px;
+    margin: 15px auto;
+    border: none;
+    border-radius: 10px;
+    background-color: #1c2841;
+}
+
+        /* APARTADO EDITORIAL */
+
+        .editorial-bloque {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 4px 12px rgba(51, 79, 147, 0.15);
+            text-align: center;
+        }
+
+        .editorial-bloque h3 {
+            color: #334f93;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .editorial-bloque p {
+            margin: 0 auto 20px auto;
+            text-align: left;
+        }
+
+        .editorial-imagen-wrap {
+            max-width: 650px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(51, 79, 147, 0.15);
+        }
+
+        .editorial-imagen-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* PISTA MUSICAL */
+
+        .pista-musical {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #dce8f2;
+            text-align: center;
+        }
+
+        .pista-musical h3 {
+            color: #334f93;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .pista-musical p {
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .pista-musical audio {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            min-height: 45px;
+            margin: 0 auto;
+        }
+
+        /* PRESENTACIÓN DE LA PRODUCTORA */
+
+        .productora {
+            background-color: #dce8f2;
+        }
+
+        .tarjeta-productora {
+            background-color: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 25px auto 0 auto;
+            max-width: 900px;
+            box-shadow: 0 4px 12px rgba(51, 79, 147, 0.15);
+            text-align: left;
+        }
+
+        .tarjeta-productora p {
+            margin: 0 0 16px 0;
+            max-width: none;
+        }
+
+        /* INTEGRANTES */
+
+        .subtitulo-integrantes {
+            color: #334f93;
+            font-size: 20px;
+            margin: 24px 0 14px 0;
+            text-align: center;
+        }
+
+        .grilla-integrantes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .integrante-card {
+            background-color: #eef5fb;
+            border-left: 4px solid #334f93;
+            border-radius: 8px;
+            padding: 12px 18px;
+            min-width: 220px;
+            text-align: left;
+        }
+
+        .integrante-card strong {
+            display: block;
+            color: #334f93;
+            font-size: 15px;
+        }
+
+        .integrante-card span {
+            color: #6289b3;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ETIQUETAS DE FORMATOS */
+
+        .etiquetas-formato {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .etiqueta {
+            background-color: #bfd4e5;
+            color: #334f93;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* REFLEXIÓN FINAL */
+
+        .reflexion {
+            background-color: #929bae;
+            color: white;
+        }
+
+        .reflexion h2 {
+            color: white;
+        }
+
+        /* FRASE DESTACADA */
+
+        .frase {
+            background-color: #334f93;
+            color: white;
+            padding: 60px 15%;
+            text-align: center;
+            font-size: 23px;
+            font-style: italic;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background-color: #334f93;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ADAPTACIÓN PARA CELULARES */
+
+        @media (max-width: 600px) {
+
+            [id] {
+                scroll-margin-top: 120px;
+            }
+
+            .portada {
+                padding-top: 125px;
+            }
+
+            .portada h1 {
+                font-size: 34px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            section {
+                padding: 45px 7%;
+            }
+
+            .tarjeta-entrevista,
+            .editorial-bloque,
+            .tarjeta-productora {
+                padding: 20px;
+            }
+
+            .multimedia iframe {
+    height: 240px;
+}
+            .integrante-card {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
+
+    <header>
+        <nav>
+            <h3>MALVINAS: Memorias que habitan el presente</h3>
+
+            <a href="#inicio">Inicio</a>
+            <a href="#historia">Historia</a>
+            <a href="#resiliencia">Resiliencia</a>
+            <a href="#productora">Productora</a>
+            <a href="#reflexion">Reflexión</a>
+        </nav>
+    </header>
+
+
+    <!-- PORTADA PRINCIPAL -->
+
+    <div class="portada" id="inicio">
+
+        <h1>Historias de resiliencia</h1>
+
+        <p>
+            Malvinas: memoria, identidad y testimonios
+            de quienes encontraron la fuerza para seguir adelante.
+        </p>
+
+    </div>
+
+
+    <!-- INTRODUCCIÓN HISTÓRICA -->
+
+    <section id="historia">
+
+        <h2>Una historia que nos une</h2>
+
+        <p>
+            El 2 de abril de 1982, Argentina inició el desembarco
+            de tropas en las Islas Malvinas, dando comienzo a una
+            guerra contra el Reino Unido que se extendió durante
+            74 días y finalizó el 14 de junio de ese mismo año,
+            con la rendición argentina.
+        </p>
+
+        <p>
+            Sin embargo, el final de la guerra no significó el
+            final de sus historias. Detrás de aquel acontecimiento
+            quedaron experiencias, recuerdos y huellas que
+            continúan presentes en nuestros veteranos y en toda
+            la sociedad.
+        </p>
+
+        <p>
+            Como estudiantes, buscamos mantener viva esa memoria
+            y transmitirla de generación en generación. Por eso,
+            elegimos acercarnos a los relatos de los veteranos,
+            recuperando sus experiencias de aquel 2 de abril y,
+            especialmente, sus mensajes de resiliencia, esperanza
+            y superación frente a lo vivido después de la guerra.
+        </p>
+
+        <p>
+            Porque recordar no es quedarse en el pasado, sino
+            aprender de él y permitir que sus voces sigan
+            acompañando nuestro presente y nuestro futuro.
+        </p>
+
+    </section>
+
+
+    <!-- SECCIÓN SOBRE LAS HISTORIAS DE RESILIENCIA -->
+
+    <section id="resiliencia">
+
+        <h2>Historias de resiliencia</h2>
+
+        <p>
+            La resiliencia es la capacidad de afrontar
+            situaciones difíciles, reconstruirse y continuar
+            a pesar de las adversidades.
+        </p>
+
+
+        <!-- TARJETAS DE RESILIENCIA -->
+
+        <div class="contenedor-tarjetas">
+
+            <div class="tarjeta">
+
+                <h3>Los veteranos</h3>
+
+                <p>
+                    Historias de hombres que atravesaron
+                    experiencias difíciles durante la guerra
+                    y que, con el paso del tiempo, encontraron
+                    distintas maneras de reconstruir sus vidas.
+                </p>
+
+            </div>
+
+
+            <div class="tarjeta">
+
+                <h3>Las familias</h3>
+
+                <p>
+                    Madres, padres, hijos y seres queridos
+                    que enfrentaron la incertidumbre, la ausencia
+                    y el dolor, sosteniendo la memoria y
+                    acompañando a quienes regresaron.
+                </p>
+
+            </div>
+
+
+            <div class="tarjeta">
+
+                <h3>La memoria colectiva</h3>
+
+                <p>
+                    Una sociedad que transforma el recuerdo
+                    en aprendizaje, reconocimiento y compromiso
+                    con las nuevas generaciones.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENTREVISTAS A VETERANOS -->
+
+        <div class="entrevistas">
+
+            <h2>Voces que mantienen viva la memoria</h2>
+
+            <p class="descripcion-entrevistas">
+                Detrás de cada historia hay una persona, una experiencia
+                y un mensaje que merece ser escuchado. A través de estas
+                entrevistas buscamos recuperar las voces de quienes
+                vivieron Malvinas y conocer cómo continuaron sus vidas
+                después de la guerra.
+            </p>
+
+
+            <!-- ENTREVISTA A PAULO MANTELLO -->
+
+            <div class="tarjeta-entrevista">
+
+                <h3>Paulo Mantello</h3>
+
+                <p class="biografia">
+                    Veterano de la Fuerza Aérea Argentina, Paulo Mantello
+                    se desempeñó como meteorólogo en la Base Aérea Militar
+                    Cóndor, ubicada en Pradera del Ganso, durante la
+                    Guerra de Malvinas. También fue docente y es autor
+                    del libro testimonial "Malvinas, mi historia", donde
+                    recupera sus vivencias y recuerdos del conflicto.
+                </p>
+
+                <div class="frase-entrevista">
+
+                    "Escribí lo que vi y lo que sentí."
+
+                    <br>
+
+                    <strong>— Paulo Mantello</strong>
+
+                </div>
+
+                <p>
+                    A través de un videodocumental, nos acercamos a su
+                    historia, sus experiencias durante la guerra y las
+                    huellas que dejó aquella vivencia en su vida.
+                    Su testimonio nos invita a reflexionar sobre la
+                    importancia de recordar y transmitir la historia.
+                </p>
+
+
+                <!-- VIDEO DE PAULO MANTELLO -->
+
+                <div class="multimedia">
+
+                    <h3>Videodocumental: Paulo Mantello</h3>
+
+                    <iframe
+    src="https://drive.google.com/file/d/1yMhCcr-kI82R4BB1DFSem7FR1lq6raBi/preview"
+    width="100%"
+    height="394"
+    allow="autoplay"
+    allowfullscreen>
+</iframe>
+
+                </div>
+
+            </div>
+
+
+            <!-- ENTREVISTA A MANUEL BÓRQUEZ -->
+
+            <div class="tarjeta-entrevista">
+
+                <h3>Manuel Bórquez</h3>
+
+                <p class="biografia">
+                    Manuel Bórquez es veterano de la Guerra de Malvinas.
+                    Durante el conflicto formó parte del Batallón de
+                    Infantería de Marina N.º 1 y participó de la
+                    recuperación de las Islas Georgias del Sur, el
+                    3 de abril de 1982. Fue compañero de Mario Almonacid
+                    y sobreviviente de aquel enfrentamiento. Su historia
+                    representa una parte fundamental de la memoria
+                    de los combatientes.
+                </p>
+
+                <div class="frase-entrevista">
+
+                    "Las historias que se cuentan permiten que
+                    las nuevas generaciones conozcan nuestro pasado."
+
+                    <br>
+
+                    <strong>— Frase editorial del proyecto</strong>
+
+                </div>
+
+                <p>
+                    En formato podcast, compartimos una conversación
+                    con Manuel Bórquez para conocer sus recuerdos,
+                    experiencias y reflexiones sobre la guerra y
+                    la posguerra. Su relato nos permite comprender
+                    que la historia de Malvinas también continúa
+                    después del regreso.
+                </p>
+
+
+                <!-- VIDEO DE MANUEL BÓRQUEZ -->
+
+                <div class="multimedia">
+
+                    <h3>Entrevista: Manuel Bórquez</h3>
+
+                    <video controls preload="metadata">
+
+                        
+                        <source
+                            src="./videos/video-borquez.mp4.mov"
+                            type="video/mp4">
+
+
+                        Tu navegador no permite reproducir este video.
+
+                    </video>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVISTA EDITORIAL -->
+
+            <div class="editorial-bloque">
+
+                <h3>Revista Editorial: Después de Malvinas</h3>
+
+                <p>
+                    En formato editorial, reunimos la mirada de la
+                    Productora 2 sobre la posguerra y la resiliencia
+                    de quienes regresaron, integrando texto,
+                    reflexión y diseño visual dentro del proyecto
+                    transmedia La Colmena 746.
+                </p>
+
+                <div class="editorial-imagen-wrap">
+
+                    <img
+                        src="./editorial-malvinas.jpeg"
+                        alt="Página de revista editorial Después de Malvinas: historias de resiliencia, La Colmena 746"
+                        onerror="if(this.dataset.step==='1'){this.dataset.step='2';this.src='./editorial-malvinas.jpg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='./editorial-malvinas.png';}else if(!this.dataset.step){this.dataset.step='1';this.src='./editorial-malvinas.jpeg.jpeg';}"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRESENTACIÓN DE LA PRODUCTORA -->
+
+    <section class="productora" id="productora">
+
+        <h2>Productora 2</h2>
+
+        <div class="tarjeta-productora">
+
+            <p>
+                Somos un grupo de estudiantes de la Escuela Provincial
+                N.º 746 de las orientaciones de audiovisual, web y música.
+                Nuestra productora busca integrar nuestra creatividad
+                artística para mostrar cómo diferentes áreas pueden
+                trabajar juntas en la creación de un contenido,
+                aportando cada uno sus habilidades y puntos de vista.
+            </p>
+
+            <p>
+                Desde la Productora 2 trabajamos sobre la temática de
+                la posguerra, enfocándonos en las historias de resiliencia
+                de los excombatientes de Malvinas. Nuestro propósito es
+                recuperar sus experiencias después del regreso al
+                continente, conocer los cambios que atravesaron en sus
+                vidas y visibilizar las dificultades que tuvieron que
+                enfrentar para volver a adaptarse a la sociedad.
+            </p>
+
+            <p>
+                A través de los diferentes formatos, como el editorial,
+                el podcast, el audiovisual y el diseño visual, buscamos
+                transmitir sus historias, compartir sus testimonios y
+                mantener presente la memoria de quienes participaron
+                en la guerra.
+            </p>
+
+            <p>
+                Como productora, consideramos importante darles un
+                espacio a sus voces, reconocer sus experiencias y
+                mostrar que la historia de Malvinas no termina en 1982,
+                sino que continúa presente en la vida de los
+                excombatientes.
+            </p>
+
+            <p>
+                Nuestro objetivo es informar, reflexionar y generar
+                conciencia, para que las nuevas generaciones conozcan
+                no solamente lo ocurrido durante la guerra, sino
+                también lo que significó volver y reconstruir sus vidas
+                después de ella.
+            </p>
+
+
+            <!-- INTEGRANTES DE LA PRODUCTORA -->
+
+            <h3 class="subtitulo-integrantes">Integrantes</h3>
+
+            <div class="grilla-integrantes">
+
+                <div class="integrante-card">
+                    <strong>Julieta Dominguez Lima</strong>
+                    <span>Web (W1)</span>
+                </div>
+
+                <div class="integrante-card">
+                    <strong>Diaz Alexander</strong>
+                    <span>Audiovisual (A2)</span>
+                </div>
+
+                <div class="integrante-card">
+                    <strong>Jurado Paloma</strong>
+                    <span>Audiovisual (A1)</span>
+                </div>
+
+                <div class="integrante-card">
+                    <strong>Murua Bruno</strong>
+                    <span>Música (M)</span>
+                </div>
+
+                <div class="integrante-card">
+                    <strong>Rios Agustin</strong>
+                    <span>Web (W2)</span>
+                </div>
+
+            </div>
+
+
+            <!-- FORMATOS DE TRABAJO -->
+
+            <div class="etiquetas-formato">
+
+                <span class="etiqueta">Editorial</span>
+                <span class="etiqueta">Podcast</span>
+                <span class="etiqueta">Audiovisual</span>
+                <span class="etiqueta">Diseño visual</span>
+                <span class="etiqueta">Música</span>
+                <span class="etiqueta">Web</span>
+
+            </div>
+
+
+            <!-- PISTA MUSICAL -->
+
+            <div class="pista-musical">
+
+                <h3>Pista musical original del proyecto</h3>
+
+                <p>
+                    Escuchá la composición instrumental que acompaña
+                    el recorrido de la Productora 2.
+                </p>
+
+                <audio controls preload="metadata">
+
+                    <source
+                        src="./pista-productora2.mp3.mp3"
+                        type="audio/mpeg">
+
+                    <source
+                        src="./trabajo instrumental colmena 2.mp3"
+                        type="audio/mpeg">
+
+                    <source
+                        src="./pista-productora2.wav"
+                        type="audio/wav">
+
+                    Tu navegador no permite reproducir este audio.
+
+                </audio>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FRASE DESTACADA -->
+
+    <div class="frase">
+
+        "La memoria es una forma de mantener vivas
+        las historias y reconocer la fuerza de quienes
+        las protagonizaron."
+
+    </div>
+
+
+    <!-- REFLEXIÓN FINAL -->
+
+    <section class="reflexion" id="reflexion">
+
+        <h2>Recordar también es resistir</h2>
+
+        <p>
+            Hablar de Malvinas es mucho más que recordar
+            un acontecimiento histórico.
+        </p>
+
+        <p>
+            Es escuchar las voces de quienes vivieron
+            aquella experiencia, reconocer sus historias
+            y comprender que detrás de cada testimonio
+            existe una vida, una familia y un camino
+            de superación.
+        </p>
+
+        <p>
+            Mantener viva la memoria es una responsabilidad
+            de todos.
+        </p>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <p>
+            Proyecto Transmedia 2026 La Colmena 746 |
+            Malvinas: Historias de resiliencia
+        </p>
+
+        <p>
+            Memoria, identidad y soberanía.
+        </p>
+
+    </footer>
+
+</body>
+</html>
